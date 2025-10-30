@@ -1,0 +1,135 @@
+/* ============================================= */
+/* GERAL E FONTES */
+/* ============================================= */
+body {
+  font-family: "Epilogue", Sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f8f9fa;
+}
+
+/* ============================================= */
+/* HEADER E NAVEGAÇÃO */
+/* ============================================= */
+.top {
+  font-family: "Epilogue", Sans-serif;
+  background-color: #ffffff;
+  padding: 0 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  z-index: 1001;
+  transition: transform 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e0e0e0;
+}
+.top a { font-weight: 500; font-size: 13px; text-decoration: none !important; color: #071f2c; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+.top a:hover { color: #3ba4dd; }
+.top .icon { width: 16px; height: 16px; }
+
+header { position: fixed; top: 40px; left: 0; width: 100%; z-index: 1000; background-color: #ffffffda; backdrop-filter: blur(5px); height: 90px; padding: 10px; transition: all 0.3s ease; }
+
+/* EFEITOS DE ROLAGEM */
+body.scrolling-down .top { transform: translateY(-100%); }
+body.scrolling-down header { top: 0; height: 70px; }
+body.scrolling-up header { top: 40px; height: 90px; }
+
+.logo { width: 45px; margin-right: 45px; }
+nav ul { list-style: none; display: flex; align-items: center; font-size: 15px; margin: 12px 0 0 0; padding: 0; }
+nav ul li { position: relative; margin-right: 20px; }
+nav ul li a { color: #0a3a58; padding: 10px 20px; font-weight: 400; text-decoration: none; }
+nav ul li a:hover { color: #73c1bf; }
+.menu-item a { position: relative; display: inline-block; padding-top: 5px; }
+.menu-item a::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 2px; background-color: #0a3a58; transform: translateX(-50%); transition: width 0.3s ease; }
+.menu-item a:hover::before { width: 50%; }
+
+/* DROPDOWN */
+nav ul .dropdown, nav ul .sub-dropdown { display: none; position: absolute; background-color: #fff; box-shadow: 0 8px 16px rgba(0,0,0,0.2); z-index: 1; min-width: 220px; border-radius: 4px; padding: 5px 0; margin: 0; }
+nav ul .sub-dropdown { left: 100%; top: 0; }
+nav ul li:hover > .dropdown, .dropdown li:hover > .sub-dropdown { display: block; }
+nav ul .dropdown li a, nav ul .sub-dropdown li a { padding: 10px 20px; color: #333; display: flex; align-items: center; white-space: nowrap; }
+nav ul .dropdown li a:hover, nav ul .sub-dropdown li a:hover { background-color: #f8f9fa; }
+.product-image { width: 24px; height: 24px; margin-right: 10px; }
+
+/* ============================================= */
+/* CARROSSEL PRINCIPAL (BANNER TOPO) */
+/* ============================================= */
+.first-carousel .carousel-item img {
+  width: 100%;
+  height: 80vh;
+  min-height: 400px;
+  object-fit: cover;
+}
+
+/* ============================================= */
+/* TÍTULOS DE SEÇÃO */
+/* ============================================= */
+.section-title { padding: 40px 0; margin-bottom: 20px; display: flex; gap: 20px; align-items: center; justify-content: center; color: #0a3a58; background-color: #ffffff; }
+.section-title h1 { font-size: 30px; font-weight: 400; margin: 0; }
+.section-title .retangulo { height: 2px; width: 150px; background-color: #0a3a58; }
+
+/* ============================================= */
+/* CARROSSEL DE PRODUTOS (COM ALINHAMENTO CORRIGIDO) */
+/* ============================================= */
+.produtos { background-color: #ffffff; padding: 0 30px 40px 30px; width: 100%; box-sizing: border-box; }
+.product-category-card { display: flex; flex-direction: column; height: 100%; text-align: center; text-decoration: none; color: #333; transition: transform 0.3s ease; }
+.product-category-card:hover { text-decoration: none; color: #0a3a58; transform: translateY(-5px); }
+.product-category-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 20px; margin-bottom: 1rem; border: 1px solid #eee; }
+.product-category-card h5 { font-weight: bold; font-size: 1.1rem; margin-top: auto; padding: 0 10px 10px 10px; }
+
+/* SETAS DE CONTROLE */
+.carousel-control-prev-icon, .carousel-control-next-icon { background-color: rgba(0, 0, 0, 0.5); border-radius: 50%; padding: 20px; }
+
+/* ============================================= */
+/* SEÇÃO CLIENTES */
+/* ============================================= */
+.clients-section { background-color: #ffffff; padding-bottom: 50px; }
+.clients-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; padding-top: 20px; }
+.client { width: 120px; height: 120px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px; transition: all 0.3s ease; }
+.client:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+.client img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ============================================= */
+/* SEÇÃO "CONHEÇA A B3" */
+/* ============================================= */
+.hero { background-color: #0a3a58; color: #ffffff; padding: 60px 20px; text-align: center; }
+.hero-header h1 { font-size: 2.3em; margin-bottom: 10px; }
+.hero-header p { font-size: 1.2em; font-weight: 300; }
+.hero-content { max-width: 1200px; margin: 40px auto; display: flex; flex-direction: column; gap: 30px; }
+.info { background-color: #0b4061; color: #ffffff; padding: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: all 0.3s ease; border-radius: 8px; }
+.info:hover { transform: translateY(-10px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
+.info h2 { font-size: 1.1em; line-height: 1.6; font-weight: 400; }
+.info a { color: inherit; text-decoration: none; }
+.mapa { border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border: none; }
+
+/* ============================================= */
+/* FOOTER E WHATSAPP */
+/* ============================================= */
+footer { background-color: #ffffff; color: #071f2c; text-align: center; padding: 20px 15px; }
+footer .redes { margin-bottom: 15px; display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+.whatsapp-icon { position: fixed; bottom: 10px; right: 10px; z-index: 9999; }
+.whatsapp-icon img { width: 50px; height: 50px; transition: all 0.3s ease; cursor: pointer; }
+.whatsapp-icon img:hover { transform: scale(1.1); }
+/* ============================================= */
+/* FAZ O DROPDOWN ABRIR COM HOVER (PASSAR O MOUSE) */
+/* ============================================= */
+
+/* Aplica o efeito apenas em telas grandes (computadores) */
+@media (min-width: 992px) {
+  .dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0; /* Remove a margem padrão para não piscar */
+  }
+}
+footer .redes .icon {
+  width: 20px; /* Mude este valor para o que desejar */
+  height: 20px; /* Mude este valor para o que desejar */
+  vertical-align: middle;
+}
